@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#43CD80">
+  <title>Settings - Revo</title>
+  
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/layout.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./assets/css/pages.css">
+  
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+</head>
+<body>
+  <!-- settings page trying its best, be gentle -->
+  <!-- Icon Sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+      <path d="M9 4 7.6 5.4 13.2 11l-5.6 5.6L9 18l7-7z"/>
+    </symbol>
+  </svg>
+
+  <!-- Settings Header -->
+  <div class="settings-header">
+    <a href="./account.html" class="icon-btn">
+      <span style="font-size: 1.25rem;">←</span>
+      <span class="sr-only">Back</span>
+    </a>
+    <h1 style="font-size: 1rem; font-weight: 600;">Settings</h1>
+  </div>
+
+  <main class="settings-page">
+    <div class="container">
+      <div class="settings-wrapper">
+        <div class="settings-note" role="status">
+          Note: Changes save instantly on this device. Reset below if things look off.
+        </div>
+
+        <!-- City Preference -->
+        <section class="settings-section">
+          <header class="settings-section-header">
+            <div>
+              <p class="settings-section-label">City Preference</p>
+              <h2>Operating City</h2>
+              <p class="settings-helper-text">Prices, taxes, and inventory adapt to the city saved here.</p>
+            </div>
+            <span class="settings-pill" id="active-city-label">—</span>
+          </header>
+          <div class="settings-field-group">
+            <label for="city-select" class="form-label">Choose a city</label>
+            <select id="city-select" class="form-select"></select>
+          </div>
+          <div class="settings-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="open-city-picker">
+              Open city picker
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="use-my-location">
+              Use current location
+            </button>
+          </div>
+          <p class="settings-helper-text" id="city-tax-label">Local tax: —</p>
+        </section>
+
+        <!-- Notification Preferences -->
+        <section class="settings-section">
+          <header class="settings-section-header">
+            <div>
+              <p class="settings-section-label">Notifications</p>
+              <h2>Alerts & Subscriptions</h2>
+              <p class="settings-helper-text" id="notification-summary">Loading preferences…</p>
+            </div>
+          </header>
+          <div class="settings-toggle-list">
+            <label class="settings-toggle">
+              <div>
+                <div class="settings-toggle-title">Order status updates</div>
+                <p class="settings-toggle-description">Push reminders for all buy & sell milestones.</p>
+              </div>
+              <div class="settings-toggle-control">
+                <input type="checkbox" data-pref="orderUpdates">
+                <span class="settings-switch" aria-hidden="true"></span>
+              </div>
+            </label>
+            <label class="settings-toggle">
+              <div>
+                <div class="settings-toggle-title">Price drop alerts</div>
+                <p class="settings-toggle-description">Email alerts when saved items get discounted.</p>
+              </div>
+              <div class="settings-toggle-control">
+                <input type="checkbox" data-pref="priceAlerts">
+                <span class="settings-switch" aria-hidden="true"></span>
+              </div>
+            </label>
+            <label class="settings-toggle">
+              <div>
+                <div class="settings-toggle-title">Marketing campaigns</div>
+                <p class="settings-toggle-description">Occasional newsletters, launch news, and bonuses.</p>
+              </div>
+              <div class="settings-toggle-control">
+                <input type="checkbox" data-pref="marketing">
+                <span class="settings-switch" aria-hidden="true"></span>
+              </div>
+            </label>
+            <label class="settings-toggle">
+              <div>
+                <div class="settings-toggle-title">SMS confirmations</div>
+                <p class="settings-toggle-description">Text confirmations for payouts and delivery.</p>
+              </div>
+              <div class="settings-toggle-control">
+                <input type="checkbox" data-pref="smsAlerts">
+                <span class="settings-switch" aria-hidden="true"></span>
+              </div>
+            </label>
+          </div>
+        </section>
+
+        <!-- Data & Session Controls -->
+        <section class="settings-section">
+          <header class="settings-section-header">
+            <div>
+              <p class="settings-section-label">Data & Security</p>
+              <h2>Local Session</h2>
+              <p class="settings-helper-text">Trouble with login or cart sync? Reset below.</p>
+            </div>
+          </header>
+          <div class="settings-data-grid">
+            <div class="settings-data-card">
+              <div class="settings-data-label">Cart items</div>
+              <div class="settings-data-value" id="settings-cart-count">0</div>
+            </div>
+            <div class="settings-data-card">
+              <div class="settings-data-label">Saved addresses</div>
+              <div class="settings-data-value" id="settings-address-count">0</div>
+            </div>
+            <div class="settings-data-card">
+              <div class="settings-data-label">Auth state</div>
+              <div class="settings-data-value" id="settings-auth-state">Guest</div>
+            </div>
+            <div class="settings-data-card">
+              <div class="settings-data-label">Local orders</div>
+              <div class="settings-data-value" id="settings-order-count">0</div>
+            </div>
+          </div>
+          <p class="settings-helper-text">
+            Stored keys: <span id="settings-storage-count">0</span>
+          </p>
+          <div class="settings-reset-card">
+            <div>
+              <div class="settings-reset-title">Reset session</div>
+              <p class="settings-helper-text">Clears login tokens, cart data, cached orders, and preferences.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="reset-session-btn">
+              Reset session
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="./assets/js/storage.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script type="module" src="./assets/js/pages/settings.js"></script>
+  <script src="./assets/js/support.js"></script>
+</body>
+</html>

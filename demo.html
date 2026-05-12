@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Revo Demo</title>
+  <style>
+    body { margin: 0; padding: 0; overflow: hidden; }
+    iframe { width: 100%; height: 100vh; border: none; }
+  </style>
+</head>
+<body>
+  <script>
+    // Pre-seed Revo localStorage with a default city so the app
+    // doesn't redirect to choose-city when running in an iframe.
+    if (!localStorage.getItem('revo_city')) {
+      localStorage.setItem('revo_city', 'Ottawa');
+      localStorage.setItem('revo_city_tax', '0.13');
+    }
+    if (!localStorage.getItem('revo_cart')) {
+      localStorage.setItem('revo_cart', '[]');
+    }
+  </script>
+  <iframe
+    src="./public/index.html"
+    title="Revo Recommerce Platform"
+    allow="geolocation"
+    style="width:100%;height:100vh;border:none;"
+  ></iframe>
+</body>
+</html>

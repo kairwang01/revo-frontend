@@ -1,0 +1,12 @@
+<svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="400" rx="32" fill="#F3F5F9"/>
+  <rect x="88" y="52" width="224" height="296" rx="28" fill="#D7E1F0"/>
+  <rect x="102" y="66" width="196" height="268" rx="22" fill="#EAF0FA"/>
+  <rect x="162" y="78" width="76" height="12" rx="6" fill="#B6C6DE"/>
+  <rect x="124" y="118" width="152" height="152" rx="18" fill="#C1D0E6"/>
+  <circle cx="170" cy="164" r="22" fill="#8CA4C6"/>
+  <circle cx="224" cy="196" r="34" fill="#A8BAD3"/>
+  <path d="M122 292C145.2 272.8 174.8 263.2 210.8 263.2C247.2 263.2 276.8 272.8 300 292V334H122V292Z" fill="#D3DEEE"/>
+  <text x="200" y="305" text-anchor="middle" fill="#4D6483" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700">iPhone 14 Plus</text>
+  <text x="200" y="332" text-anchor="middle" fill="#6B7F9C" font-family="Inter, Arial, sans-serif" font-size="14">Demo placeholder image</text>
+</svg>
